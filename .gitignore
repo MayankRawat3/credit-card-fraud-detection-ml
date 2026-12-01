@@ -18,3 +18,8 @@ experiments/clean_split/train_smote.csv
 *.log
 .DS_Store
 Thumbs.db
+
+# Large engineered datasets - keep local, do not upload to GitHub
+experiments/feature_engineering/train_engineered.csv
+experiments/feature_engineering/test_engineered.csv
+experiments/feature_engineering/train_engineered_smote.csv
