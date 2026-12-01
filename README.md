@@ -1,60 +1,156 @@
-# Credit-Card-Fraud-Detection-Using-Machine-Learning
+# Credit Card Fraud Detection Using Machine Learning
 
- ## ABSTRACT
-Credit card fraud is a significant problem, with billions of dollars lost each year. Machine learning can be used to detect credit card fraud by identifying patterns that are indicative of fraudulent transactions. Credit card fraud refers to the physical loss of a credit card or the loss of sensitive credit card information. Many machinelearning algorithms can be used for detection. This project proposes to develop a machine-learning model to detect credit card fraud. The model will be trained on a dataset of historical credit card transactions and evaluated on a holdout dataset of unseen transactions.
-<br>
-<br>
-<b>Keywords:</b> Credit Card Fraud Detection, Fraud Detection, Fraudulent Transactions, K- Nearest Neighbors, Support Vector Machine, Logistic Regression, Decision Tree.
+A machine learning project that detects potentially fraudulent credit card transactions using classification algorithms and a Streamlit web application.
 
-<br>
-<br>
+## Objectives
+- Perform exploratory data analysis.
+- Handle class imbalance using SMOTE on training data only.
+- Train Logistic Regression, Decision Tree and Random Forest models.
+- Tune Random Forest hyperparameters.
+- Compare models using precision, recall, F1-score, ROC-AUC and PR-AUC.
+- Build a reusable prediction pipeline.
 
-## Overview
+## Dataset
+Source: [Credit Card Fraud Detection – Kaggle](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)
 
-With the increase of people using credit cards in their daily lives, credit card companies should take special care of the security and safety of the customers. According to (Credit card statistics 2021), the number of people using credit cards worldwide was 2.8 billion in 2019; also, 70those users own a single card. Reports of Credit card fraud in the U.S. rose by 44.7in 2020. There are two kinds of credit card fraud, and the first is having a credit card account opened under your name by an identity thief. Reports of this fraudulent behaviour increased 48to 2020. The second type is when an identity thief uses an existing account you created, usually by stealing the
-information on the credit card. Reports on this type of Fraud increased 9to 2020(Daly, 2021). Those statistics caught We’s attention as the numbers have increased drastically and rapidly throughout the years, which motivated We to resolve the issue analytically by using different machine learning methods to detect fraudulent credit card transactions within numerous transactions.
+- Original records: 284,807
+- Input features: 30
+- Target: `Class` (0 = Legitimate, 1 = Fraud)
+- Original fraud cases: 492
 
-<br>
-<br>
+Download `creditcard.csv` from Kaggle and place it in the project root. The dataset is not included in this repository because of its size.
 
-## Project goals
+## Clean Experiment
+- Duplicate rows removed.
+- Stratified train-test split.
+- Training records: 226,980
+- Testing records: 56,746
+- Test fraud cases: 95
+- SMOTE applied only to training data.
+- Original test distribution preserved.
 
-The main aim of this project is the detection of fraudulent credit card transactions, as it is essential to figure out the fraudulent transactions so that customers do not get charged for the purchase of products that they did not buy. Fraudulent Credit card transactions will be detected with multiple ML techniques. Then, a comparison will be made between the outcomes and results of each method to find the best and most suited model for detecting fraudulent credit card transactions; graphs and numbers will also be provided. In addition, it explores previous literature and different
-techniques used to distinguish Fraud within a dataset.
+## Machine Learning Models
+1. Logistic Regression
+2. Decision Tree
+3. Random Forest
+4. Hyperparameter-tuned Random Forest
 
+## Selected Model
 
-<br>
-<br>
+Provisional selection: Tuned Random Forest trained on the full clean training dataset.
 
-## Data Source
+| Metric | Test Score |
+|---|---:|
+| Accuracy | 99.9330% |
+| Precision | 80.6452% |
+| Recall | 78.9474% |
+| F1-score | 79.7872% |
+| ROC-AUC | 97.6167% |
+| PR-AUC | 81.4646% |
 
-The dataset was retrieved from an open-source website, Kaggle.com. It contains data on transactions made in 2013 by European credit card users in two days only. Thedataset consists of 31 attributes and 284,808 rows. Twenty-eight attributes are numeric variables that, due to the confidentiality and privacy of the customers, have been transformed using PCA transformation; the three remaining attributes are ”Time”, which contains the elapsed seconds between the first and other transactions
-of each Attribute, ”Amount” is the amount of each transaction, and the final attribute “Class” which contains binary variableswhere “1” is a case of fraudulent transaction, and “0” is not as case of fraudulent transaction.
-<br>
-<br>
-<b>Dataset: </b>
-<a href="https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud">kaggle Dataset</a>
+### Confusion Matrix
 
-<br>
-<br>
+| | Predicted Legitimate | Predicted Fraud |
+|---|---:|---:|
+| Actual Legitimate | 56,633 | 18 |
+| Actual Fraud | 20 | 75 |
 
-## Algorithm 
-1. K-Nearest Neighbor (KNN)
-2. Logistic Regression (L.R.)
-3. Support Vector Machine (SVM)
-4. Decision Tree (D.T.)
+### Hyperparameters
+- `n_estimators`: 150
+- `max_depth`: 16
+- `min_samples_split`: 15
+- `min_samples_leaf`: 5
+- `max_features`: sqrt
+- `class_weight`: balanced_subsample
 
+## Streamlit Application
 
-<br>
-<br>
+Features:
+- Upload transaction CSV files.
+- Validate input features.
+- Predict fraud and legitimate transactions.
+- Display fraud probabilities and transaction counts.
+- Show evaluation metrics when actual labels are available.
+- Display confusion matrix and classification report.
+- Download prediction results as CSV.
 
-## Future Work 
-There are many ways to improve the model, such as using it on different datasets with various sizes and data types or by changing the data splitting ratio and viewing it from a different algorithm perspective. An example can be merging telecom datato calculate the location of people to have better knowledge of the location of the card owner while his/her credit card is being used; this will ease the detection because if the card owner is in Dubai and a transaction of his card was made in Abu Dhabi, it
-will easily be detected as Fraud.
+## Project Structure
 
-<br>
-<br>
+```text
+credit-card-fraud-detection-ml/
+├── src/
+│   ├── __init__.py
+│   ├── preprocess.py
+│   ├── train.py
+│   ├── evaluate.py
+│   └── predict.py
+├── models/
+├── experiments/
+├── reports/
+│   └── figures/
+├── app.py
+├── requirements.txt
+└── README.md
+```
 
-## Conclusion
-In conclusion, the main objective of this project was to find the most suited model for creditcard fraud detection in terms of the machine learning techniques chosen for the project. It was met by building the four models and finding the accuracies of them all; the best in terms of accuracy is KNN and Decision Tree, which scored 100 on credit card fraud and increased the customer’s satisfaction as it will provide themwith a better experience and feeling secure.
+## Installation
 
+Clone the repository:
+
+```bash
+git clone https://github.com/MayankRawat3/credit-card-fraud-detection-ml.git
+cd credit-card-fraud-detection-ml
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate on Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+## Run the Application
+
+```bash
+python -m streamlit run app.py
+```
+
+## Train and Evaluate
+
+```bash
+python -m src.train
+python -m src.evaluate
+```
+
+These commands require the clean experiment CSV files to be present.
+
+## Technologies
+Python, Pandas, NumPy, Scikit-learn, Imbalanced-learn, Matplotlib, Seaborn, Streamlit and Joblib.
+
+## Limitations
+- The dataset is historical and anonymized.
+- Holdout test performance does not guarantee future performance.
+- Fraud detection thresholds affect false positives and false negatives.
+
+## Future Improvements
+- Evaluate on newer transaction data.
+- Monitor model drift.
+- Add SHAP-based explainability.
+- Deploy the application online.
+
+## Author
+Mayank Rawat
+
+## License
+Refer to the repository's LICENSE file.
